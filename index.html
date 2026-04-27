@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <header class="header">
+      <div class="header-top">
+        <h1>task<span class="accent">.</span>manager</h1>
+        <div class="contador-wrap">
+          <span id="completadas">0</span>
+          <span class="sep">/</span>
+          <span id="total">0</span>
+          <span class="label-counter">tareas</span>
+        </div>
+      </div>
+      <p class="subtitulo">organiza lo que tienes que hacer</p>
+    </header>
+
+    <section class="formulario-zona">
+      <div class="input-fila">
+        <input type="text" id="inputTarea" placeholder="escribe una tarea nueva...">
+        <select id="selectCategoria">
+          <option value="">categoría</option>
+          <option value="💼 Trabajo">💼 Trabajo</option>
+          <option value="📚 Estudio">📚 Estudio</option>
+          <option value="🏠 Personal">🏠 Personal</option>
+          <option value="🔴 Urgente">🔴 Urgente</option>
+          <option value="otra">Otra...</option>
+        </select>
+      </div>
+
+      <div id="otraCategoria" style="display:none" class="otra-wrap">
+        <input type="text" id="inputOtra" placeholder="¿cuál categoría?">
+      </div>
+
+      <div class="botones-fila">
+        <button id="btnAgregar" onclick="agregarTarea()">+ agregar tarea</button>
+        <button id="btnLimpiar">🗑 limpiar completadas</button>
+      </div>
+
+      <span id="mensajeError" class="error-msg"></span>
+    </section>
+
+    <section class="lista-zona">
+      <ul id="listaTareas"></ul>
+      <div id="listaVacia" class="vacia-msg">aún no hay tareas — agrega una arriba 👆</div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
